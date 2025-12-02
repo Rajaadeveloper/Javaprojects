@@ -1,5 +1,4 @@
 import { useState } from "react";
-
 const Register = () => {
   const [role, setRole] = useState("PATIENT");
   const [name, setName] = useState("");
@@ -10,7 +9,6 @@ const Register = () => {
     e.preventDefault();
     console.log("Register Request:", { role, name, email, password });
   };
-
   return (
     <div
       className="d-flex justify-content-center align-items-center"
@@ -26,10 +24,7 @@ const Register = () => {
         }}
       >
         <h3 className="text-center mb-4">Register</h3>
-
         <form onSubmit={handleSubmit}>
-
-          {/* Role */}
           <div className="mb-3">
             <label className="form-label">Select Role</label>
             <select
@@ -41,8 +36,6 @@ const Register = () => {
               <option value="DOCTOR">Doctor</option>
             </select>
           </div>
-
-          {/* Name */}
           <div className="mb-3">
             <label className="form-label">Full Name</label>
             <input
@@ -54,8 +47,6 @@ const Register = () => {
               onChange={(e) => setName(e.target.value)}
             />
           </div>
-
-          {/* Email */}
           <div className="mb-3">
             <label className="form-label">Email</label>
             <input
@@ -67,8 +58,6 @@ const Register = () => {
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
-
-          {/* Password */}
           <div className="mb-3">
             <label className="form-label">Password</label>
             <input
@@ -80,14 +69,10 @@ const Register = () => {
               onChange={(e) => setPassword(e.target.value)}
             />
           </div>
-
-          {/* Register */}
           <button className="btn btn-success w-100" type="submit">
             Register
           </button>
-
         </form>
-
         <div className="text-center mt-3">
           <small>
             Already have an account?{" "}
