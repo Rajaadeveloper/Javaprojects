@@ -1,14 +1,17 @@
 import { useState } from "react";
+
 const Register = () => {
   const [role, setRole] = useState("PATIENT");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Register Request:", { role, name, email, password });
+    console.log("Register Request:", { role, name, email, phone, password });
   };
+
   return (
     <div
       className="d-flex justify-content-center align-items-center"
@@ -24,7 +27,9 @@ const Register = () => {
         }}
       >
         <h3 className="text-center mb-4">Register</h3>
+
         <form onSubmit={handleSubmit}>
+          {/* Role */}
           <div className="mb-3">
             <label className="form-label">Select Role</label>
             <select
@@ -59,6 +64,17 @@ const Register = () => {
             />
           </div>
           <div className="mb-3">
+            <label className="form-label">Phone Number</label>
+            <input
+              type="tel"
+              className="form-control"
+              placeholder="Enter phone number"
+              required
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+            />
+          </div>
+          <div className="mb-3">
             <label className="form-label">Password</label>
             <input
               type="password"
@@ -81,7 +97,6 @@ const Register = () => {
             </a>
           </small>
         </div>
-
       </div>
     </div>
   );
