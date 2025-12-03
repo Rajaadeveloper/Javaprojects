@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "./auth/Login";
 import Register from "./auth/Register";
+import PatientDashboard from "./pages/patient/PatientDashboard";
 
 function App() {
   return (
@@ -8,6 +9,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register/>}/>
+        <Route path="/patient/dashboard" element={<PatientDashboard />} />
+
       </Routes>
     </BrowserRouter>
   );
