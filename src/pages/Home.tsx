@@ -1,8 +1,6 @@
 const Home = () => {
   return (
     <div>
-
-      {/* NAVBAR */}
       <nav className="navbar navbar-expand-lg navbar-dark bg-dark px-4">
         <a className="navbar-brand fw-bold fs-3" href="#">
         </a>
@@ -14,7 +12,6 @@ const Home = () => {
         >
           <span className="navbar-toggler-icon"></span>
         </button>
-
         <div className="collapse navbar-collapse" id="navMenu">
           <ul className="navbar-nav ms-auto me-4">
             <li className="nav-item">
@@ -42,8 +39,6 @@ const Home = () => {
           </a>
         </div>
       </nav>
-
-      {/* HERO SECTION */}
       <section
         className="d-flex align-items-center"
         style={{
@@ -55,7 +50,6 @@ const Home = () => {
           position: "relative",
         }}
       >
-        {/* Dark overlay */}
         <div
           style={{
             position: "absolute",
@@ -83,8 +77,6 @@ const Home = () => {
           </a>
         </div>
       </section>
-
-      {/* ABOUT SECTION */}
       <section id="about" className="container my-5">
         <h2 className="text-center mb-4">About RevHealth</h2>
         <p className="text-center fs-5">
@@ -94,15 +86,13 @@ const Home = () => {
           available online with a seamless experience.
         </p>
       </section>
-
-      {/* CONTACT */}
       <section id="contact" className="bg-light py-5">
         <div className="container">
           <h2 className="text-center mb-4">Contact Us</h2>
           <p className="text-center fs-5">
             📧 Email: support@revhealth.com  
             <br />
-            📞 Phone: +91 98765 43210
+            Phone: +91 98765 43210
           </p>
         </div>
       </section>
