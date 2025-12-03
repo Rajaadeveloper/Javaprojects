@@ -4,13 +4,16 @@ import Register from "./auth/Register";
 import PatientDashboard from "./pages/patient/PatientDashboard";
 import Navbar from "./component/common/NavBar";
 import Footer from "./component/common/Footer";
+import Home from "./pages/Home";
+import "./App.css";
 function App() {
   return (
     <BrowserRouter>
       <>
         <Navbar />
         <Routes>
-          <Route path="/" element={<Login />} />
+          <Route path="/" element={<Home />} />
+  <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/patient/dashboard" element={<PatientDashboard />} />
         </Routes>

@@ -7,8 +7,9 @@
 html, body, #root {
   height: 100%;
   width: 100%;
+  background-color: rgba(4, 74, 109, 0.679);
 }
 body {
-  background-color: #891d60; 
+  background-color: #d33195; 
   font-family: Arial, sans-serif;
 }
