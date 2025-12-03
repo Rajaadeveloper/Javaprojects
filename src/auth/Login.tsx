@@ -2,19 +2,19 @@ import { useState } from "react";
 
 const Login = () => {
   const [role, setRole] = useState("PATIENT");
-  const [email, setEmail] = useState("");
+  const [mobile, setMobile] = useState("");
   const [password, setPassword] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log({ role, email, password });
+    console.log({ role, mobile, password });
   };
   return (
     <div
       className="d-flex justify-content-center align-items-center"
       style={{
         minHeight: "100vh",
-        backgroundColor: "#f5f5f5",
+        
         width: "100vw",
       }}
     >
@@ -27,6 +27,7 @@ const Login = () => {
         }}
       >
         <h3 className="text-center mb-4">Login</h3>
+
         <form onSubmit={handleSubmit}>
           <div className="mb-3">
             <label className="form-label">Select Role</label>
@@ -41,14 +42,16 @@ const Login = () => {
             </select>
           </div>
           <div className="mb-3">
-            <label className="form-label">Email</label>
+            <label className="form-label">Mobile Number</label>
             <input
-              type="email"
+              type="tel"
               className="form-control"
-              placeholder="Enter email"
+              placeholder="Enter mobile number"
               required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              pattern="[0-9]{10}"
+              maxLength={10}
+              value={mobile}
+              onChange={(e) => setMobile(e.target.value)}
             />
           </div>
           <div className="mb-3">
@@ -62,10 +65,12 @@ const Login = () => {
               onChange={(e) => setPassword(e.target.value)}
             />
           </div>
+
           <button className="btn btn-primary w-100" type="submit">
             Login
           </button>
         </form>
+
         <div className="text-center mt-3">
           <small>
             Don't have an account?{" "}
