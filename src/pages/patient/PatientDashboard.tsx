@@ -1,5 +1,4 @@
 import React from "react";
-
 const PatientDashboard = () => {
   return (
     <div style={{ backgroundColor: "#f8f9fa", minHeight: "100vh" }}>
@@ -14,7 +13,7 @@ const PatientDashboard = () => {
       <div className="container py-4">
         <div className="card shadow-sm mb-4">
           <div className="card-body">
-            <h4 className="card-title">Welcome, Patient 👋</h4>
+            <h4 className="card-title">Welcome, Patient</h4>
             <p className="card-text text-muted">
               Select a service below to continue.
             </p>
@@ -78,7 +77,6 @@ const PatientDashboard = () => {
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </div>
