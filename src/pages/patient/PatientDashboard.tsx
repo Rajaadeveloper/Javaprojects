@@ -1,4 +1,4 @@
-import React from "react";
+import { Link } from "react-router-dom";
 const PatientDashboard = () => {
   return (
     <div style={{ backgroundColor: "#f8f9fa", minHeight: "100vh" }}>
@@ -25,9 +25,9 @@ const PatientDashboard = () => {
               <div className="card-body text-center">
                 <h5 className="card-title">Book Appointment</h5>
                 <p className="text-muted">Find doctors & book slots.</p>
-                <a href="/patient/book" className="btn btn-primary w-100">
+                <Link to="/patient/doctors" className="btn btn-primary w-100">
                   Book Now
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -36,9 +36,9 @@ const PatientDashboard = () => {
               <div className="card-body text-center">
                 <h5 className="card-title">Doctors</h5>
                 <p className="text-muted">View all specialists.</p>
-                <a href="/patient/doctors" className="btn btn-success w-100">
+                <Link to="/patient/doctors" className="btn btn-success w-100">
                   View Doctors
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -48,9 +48,9 @@ const PatientDashboard = () => {
               <div className="card-body text-center">
                 <h5 className="card-title">Upcoming Appointments</h5>
                 <p className="text-muted">See your scheduled visits.</p>
-                <a href="/patient/appointments" className="btn btn-warning w-100">
+                <Link to="/patient/appointments" className="btn btn-warning w-100">
                   View Appointments
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -60,9 +60,9 @@ const PatientDashboard = () => {
               <div className="card-body text-center">
                 <h5 className="card-title">Medical History</h5>
                 <p className="text-muted">View past consultations.</p>
-                <a href="/patient/history" className="btn btn-secondary w-100">
+                <Link to="/patient/history" className="btn btn-secondary w-100">
                   View History
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -71,9 +71,9 @@ const PatientDashboard = () => {
               <div className="card-body text-center">
                 <h5 className="card-title">Profile</h5>
                 <p className="text-muted">Manage your details.</p>
-                <a href="/patient/profile" className="btn btn-info w-100 text-white">
+                <Link to="/patient/profile" className="btn btn-info w-100 text-white">
                   Edit Profile
-                </a>
+                </Link>
               </div>
             </div>
           </div>
