@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 const PatientDashboard = () => {
   return (
     <div style={{ backgroundColor: "#f8f9fa", minHeight: "100vh" }}>
-      <nav className="navbar navbar-expand-lg navbar-dark bg-primary px-4">
+      <nav className="navbar navbar-expand-lg navbar-dark bg-dark px-4">
         <a className="navbar-brand fw-bold" href="#">
           RevHealth • Patient
         </a>

@@ -19,8 +19,6 @@ const AppointmentContext = createContext<AppointmentContextType | undefined>(und
 
 export const AppointmentProvider = ({ children }: { children: ReactNode }) => {
   const [appointments, setAppointments] = useState<Appointment[]>([]);
-
-  // Load from localStorage on mount
   useEffect(() => {
     loadAppointments();
   }, []);
@@ -35,8 +33,6 @@ export const AppointmentProvider = ({ children }: { children: ReactNode }) => {
     } catch (e) {
       console.warn("Failed to read appointments from storage:", e);
     }
-
-    // Default sample if none available
     setAppointments([
       { id: 1, doctorId: 1, date: "2025-12-04", time: "10:00 AM", status: "UPCOMING" },
     ]);
@@ -46,7 +42,6 @@ export const AppointmentProvider = ({ children }: { children: ReactNode }) => {
     try {
       const updated = [...appointments, apt];
       setAppointments(updated);
-      // Also persist to localStorage
       localStorage.setItem("appointments", JSON.stringify(updated));
       console.log("Appointment added:", apt);
     } catch (e) {
