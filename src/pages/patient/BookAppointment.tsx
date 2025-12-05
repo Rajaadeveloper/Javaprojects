@@ -40,7 +40,7 @@ export default function BookAppointment() {
               <option>2025-12-06</option>
             </select>
           </div>
-
+          
           <div className="mb-3">
             <label className="form-label">Select Time Slot:</label>
             <select

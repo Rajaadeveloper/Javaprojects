@@ -2,7 +2,6 @@
 
 import { useParams, useNavigate } from "react-router-dom";
 import { defaultDoctors } from "../data/doctors";
-
 export default function DoctorProfile() {
   const { doctorId } = useParams();
   const navigate = useNavigate();
