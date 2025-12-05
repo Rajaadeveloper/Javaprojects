@@ -1,4 +1,4 @@
-// FILE: DoctorProfile.tsx
+// FILE: DoctorsProfilePage.tsx
 
 import { useParams, useNavigate } from "react-router-dom";
 import { defaultDoctors } from "../data/doctors";
@@ -22,7 +22,8 @@ export default function DoctorProfile() {
 
           <button
             className="btn btn-primary mt-3"
-            onClick={() => navigate(`/patient/book/${doctor.id}`)}
+        onClick={() => navigate(`/patient/book/${doctor.id}`)}
+
           >
             Book Appointment
           </button>
