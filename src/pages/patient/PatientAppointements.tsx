@@ -1,5 +1,3 @@
-// FILE: PatientAppointments.tsx
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { defaultDoctors } from "../data/doctors";
@@ -21,23 +19,28 @@ export default function PatientAppointments() {
 
   return (
     <div className="container mt-4">
-      <h2>My Appointments</h2>
+      <h2 className="mb-4">My Appointments</h2>
+
+      {/* If no appointments */}
+      {appointments.length === 0 && (
+        <p className="text-muted">No appointments booked yet.</p>
+      )}
 
       {appointments.map((ap) => {
         const doctor = defaultDoctors.find((d) => d.id === ap.doctorId);
 
         return (
-          <div key={ap.id} className="card shadow-sm mt-3">
+          <div key={ap.id} className="card shadow-sm mb-3">
             <div className="card-body">
               <h4>{doctor?.name}</h4>
-              <h6 className="text-muted">{doctor?.specialization}</h6>
+              <p className="text-muted">{doctor?.specialization}</p>
 
-              <p className="mt-2">
-                Date: <b>{ap.date}</b> <br />
-                Time: <b>{ap.time}</b>
+              <p>
+                <b>Date:</b> {ap.date}<br />
+                <b>Time:</b> {ap.time}
               </p>
 
-              <span className="badge bg-warning text-dark">{ap.status}</span> <br />
+              <span className="badge bg-warning text-dark">{ap.status}</span>
 
               <button
                 className="btn btn-outline-primary mt-3"

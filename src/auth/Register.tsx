@@ -11,7 +11,6 @@ const Register = () => {
     e.preventDefault();
     console.log("Register Request:", { role, name, email, phone, password });
   };
-
   return (
     <div
       className="d-flex justify-content-center align-items-center"
@@ -29,7 +28,6 @@ const Register = () => {
         <h3 className="text-center mb-4">Register</h3>
 
         <form onSubmit={handleSubmit}>
-          {/* Role */}
           <div className="mb-3">
             <label className="form-label">Select Role</label>
             <select
