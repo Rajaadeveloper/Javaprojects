@@ -90,6 +90,12 @@ const Login = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
+                <p className="mt-2">
+  <a href="/forgot-password" className="text-primary" style={{ fontSize: "14px" }}>
+    Forgot Password?
+  </a>
+</p>
+
               </div>
               <button className="btn btn-success w-100" type="submit">
                 Login

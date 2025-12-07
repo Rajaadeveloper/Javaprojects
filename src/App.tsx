@@ -11,7 +11,18 @@ import Navbar from "./component/common/NavBar";
 import Footer from "./component/common/Footer";
 import Home from "./pages/Home";
 import PatientLayout from "./layouts/PatientLayout";
+import DoctorDashboard from "./pages/doctor/DoctorDashboard";
 import { AppointmentProvider } from "./context/AppointmentContext";
+import DoctorLayout from "./layouts/DoctorLayout";
+import TodayAppointments from "./pages/doctor/TodayAppointments";
+import DoctorProfileEdit from "./pages/doctor/DoctorProfileEdit";
+import UpcomingAppointments from "./pages/doctor/UpcomingAppointments";
+import DoctorAvailability from "./pages/doctor/DoctorAvailability";
+import MedicalHistory from "./pages/patient/MedicalHistory";
+import PatientProfile from "./pages/patient/PatientProfile";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
+
 import "./App.css";
 function AppLayout() {
   const location = useLocation();
@@ -33,6 +44,8 @@ function AppLayout() {
             </PatientLayout>
           }
         />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+<Route path="/reset-password" element={<ResetPassword />} />
         <Route
           path="/patient/doctors"
           element={
@@ -58,6 +71,23 @@ function AppLayout() {
           }
         />
         <Route
+  path="/patient/history"
+  element={
+    <PatientLayout>
+      <MedicalHistory />
+    </PatientLayout>
+  }
+/>
+
+<Route
+  path="/patient/profile"
+  element={
+    <PatientLayout>
+      <PatientProfile />
+    </PatientLayout>
+  }
+/>
+        <Route
           path="/patient/appointments"
           element={
             <PatientLayout>
@@ -66,6 +96,49 @@ function AppLayout() {
           }
         />
         <Route
+  path="/doctor/today"
+  element={
+    <DoctorLayout>
+      <TodayAppointments />
+    </DoctorLayout>
+  }
+/>
+
+<Route
+  path="/doctor/upcoming"
+  element={
+    <DoctorLayout>
+      <UpcomingAppointments />
+    </DoctorLayout>
+  }
+/>
+
+<Route
+  path="/doctor/availability"
+  element={
+    <DoctorLayout>
+      <DoctorAvailability />
+    </DoctorLayout>
+  }
+/>
+
+<Route
+  path="/doctor/profile"
+  element={
+    <DoctorLayout>
+      <DoctorProfileEdit />
+    </DoctorLayout>
+  }
+/>
+        <Route
+  path="/doctor/dashboard"
+  element={
+    <DoctorLayout>
+      <DoctorDashboard />
+    </DoctorLayout>
+  }
+/>
+      <Route
           path="/patient/appointments/:appointmentId"
           element={
             <PatientLayout>
@@ -73,6 +146,7 @@ function AppLayout() {
             </PatientLayout>
           }
         />
+
       </Routes>
       {!isPatientRoute && <Footer />}
     </>
