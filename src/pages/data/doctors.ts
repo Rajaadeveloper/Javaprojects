@@ -11,6 +11,9 @@ export const defaultDoctors: Doctor[] = [
   { id: 2, name: "Dr. Priya Singh", specialization: "Pediatrics", experience: 10, fee: 400 },
   { id: 3, name: "Dr. Amit Patel", specialization: "Orthopedics", experience: 20, fee: 600 },
   { id: 4, name: "Dr. Sangeeta Rao", specialization: "Dermatology", experience: 8, fee: 350 },
+   { id: 4, name: "Dr. Sangeet Rao", specialization: "Dermatology", experience: 8, fee: 350 },
+    { id: 4, name: "Dr. Sngeeta Rao", specialization: "Dermatology", experience: 8, fee: 350 },
+     { id: 4, name: "Dr. Sangeta Rao", specialization: "Dermatology", experience: 8, fee: 350 },
 ];
 
 export default defaultDoctors;

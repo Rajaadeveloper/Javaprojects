@@ -1,65 +1,73 @@
-// FILE: BookAppointment.tsx
-
-import { useParams, useNavigate } from "react-router-dom";
-import { useState } from "react";
-import { defaultDoctors } from "../data/doctors";
+import { useState, useEffect } from "react";
+import { useParams, useNavigate, useSearchParams } from "react-router-dom";
+import { doctorAvailability } from "../data/availability";
 
 export default function BookAppointment() {
   const { doctorId } = useParams();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const doctor = defaultDoctors.find((d) => d.id === Number(doctorId));
+  const id = Number(doctorId);
+  const preSelectedDate = searchParams.get("date") || "";
 
-  const [date, setDate] = useState("2025-12-04");
-  const [slot, setSlot] = useState("10:00 AM");
+  const [selectedDate, setSelectedDate] = useState(preSelectedDate);
+  const [selectedTime, setSelectedTime] = useState("");
 
-  if (!doctor) return <h3 className="container mt-4">Doctor Not Found</h3>;
+  const availability = doctorAvailability[id] || {};
+
+  const times = selectedDate ? availability[selectedDate] || [] : [];
 
   const confirmBooking = () => {
-    alert(`Appointment Confirmed:\nDoctor: ${doctor.name}\nDate: ${date}\nTime: ${slot}`);
+    if (!selectedDate || !selectedTime) {
+      alert("Please select date & time");
+      return;
+    }
+
+    alert(
+      `Appointment booked for Doctor ${id} on ${selectedDate} at ${selectedTime}`
+    );
+
     navigate("/patient/appointments");
   };
 
   return (
     <div className="container mt-4">
       <h2>Book Appointment</h2>
-      <p className="text-muted">Doctor: {doctor.name}</p>
 
-      <div className="card shadow-sm mt-4">
-        <div className="card-body">
+      <div className="card shadow-sm p-4">
+        <label className="fw-bold">Select Date:</label>
+        <select
+          className="form-select mb-3"
+          value={selectedDate}
+          onChange={(e) => setSelectedDate(e.target.value)}
+        >
+          <option value="">-- Select Date --</option>
 
-          <div className="mb-3">
-            <label className="form-label">Select Date:</label>
-            <select
-              className="form-select"
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-            >
-              <option>2025-12-04</option>
-              <option>2025-12-05</option>
-              <option>2025-12-06</option>
-            </select>
-          </div>
-          
-          <div className="mb-3">
-            <label className="form-label">Select Time Slot:</label>
-            <select
-              className="form-select"
-              value={slot}
-              onChange={(e) => setSlot(e.target.value)}
-            >
-              <option>10:00 AM</option>
-              <option>11:00 AM</option>
-              <option>02:00 PM</option>
-              <option>04:00 PM</option>
-            </select>
-          </div>
+          {Object.keys(availability).map((date) => (
+            <option key={date} value={date}>
+              {date}
+            </option>
+          ))}
+        </select>
+        <label className="fw-bold">Select Time:</label>
+        <select
+          className="form-select mb-3"
+          value={selectedTime}
+          onChange={(e) => setSelectedTime(e.target.value)}
+          disabled={times.length === 0}
+        >
+          <option value="">-- Select Time --</option>
 
-          <button className="btn btn-success mt-2" onClick={confirmBooking}>
-            Confirm Booking
-          </button>
+          {times.map((t) => (
+            <option key={t} value={t}>
+              {t}
+            </option>
+          ))}
+        </select>
 
-        </div>
+        <button className="btn btn-success w-100" onClick={confirmBooking}>
+          Confirm Booking
+        </button>
       </div>
     </div>
   );
