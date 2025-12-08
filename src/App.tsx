@@ -22,12 +22,10 @@ import MedicalHistory from "./pages/patient/MedicalHistory";
 import PatientProfile from "./pages/patient/PatientProfile";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
-
 import "./App.css";
 function AppLayout() {
   const location = useLocation();
   const isPatientRoute = location.pathname.startsWith("/patient");
-
   return (
     <>
       {!isPatientRoute && <Navbar />}
