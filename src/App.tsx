@@ -122,6 +122,7 @@ function AppLayout() {
   }
 />
 
+
 <Route
   path="/doctor/profile"
   element={

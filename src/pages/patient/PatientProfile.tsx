@@ -1,106 +1,128 @@
 import { useState } from "react";
 
 export default function PatientProfile() {
-  const [fullName, setFullName] = useState("Alex Patient");
-  const [email, setEmail] = useState("alex@example.com");
-  const [phone, setPhone] = useState("9876543210");
+  const [profile, setProfile] = useState({
+    fullName: "Alex Patient",
+    email: "alex@example.com",
+    phone: "9876543210",
+    gender: "Male",
+    dob: "2000-05-11",
+    address: "Hyderabad, India",
+  });
 
-  // Password Change States
-  const [oldPass, setOldPass] = useState("");
-  const [newPass, setNewPass] = useState("");
-  const [confirmPass, setConfirmPass] = useState("");
+  const [passwordData, setPasswordData] = useState({
+    oldPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+  });
 
-  const handleProfileSave = () => {
-    alert("Profile updated successfully (Dummy for now)");
+  const handleChange = (e: any) => {
+    setProfile({ ...profile, [e.target.name]: e.target.value });
   };
 
-  const handlePasswordChange = () => {
-    if (!oldPass || !newPass || !confirmPass) {
-      alert("Please fill all fields");
-      return;
-    }
-    if (newPass !== confirmPass) {
-      alert("New password and Confirm password do not match!");
-      return;
-    }
+  const handlePasswordChange = (e: any) => {
+    setPasswordData({ ...passwordData, [e.target.name]: e.target.value });
+  };
 
-    alert("Password changed successfully (Dummy for now)");
+  const saveProfile = () => {
+    alert("Profile Updated (backend integration pending)");
+  };
+
+  const changePassword = () => {
+    alert("Password Updated (backend integration pending)");
   };
 
   return (
     <div className="container mt-4">
-      <h2 className="mb-3">My Profile</h2>
+      <h2 className="mb-4">My Profile</h2>
 
       <div className="card shadow-sm p-4 mb-4">
-        <h5>Personal Details</h5>
+        <h4>Personal Details</h4>
 
-        <div className="mt-3">
-          <label className="form-label">Full Name</label>
-          <input
-            className="form-control"
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-          />
-        </div>
+        <label className="mt-3">Full Name</label>
+        <input className="form-control"
+          name="fullName"
+          value={profile.fullName}
+          onChange={handleChange}
+        />
 
-        <div className="mt-3">
-          <label className="form-label">Email</label>
-          <input
-            className="form-control"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </div>
+        <label className="mt-3">Email</label>
+        <input className="form-control"
+          name="email"
+          value={profile.email}
+          onChange={handleChange}
+        />
 
-        <div className="mt-3">
-          <label className="form-label">Phone</label>
-          <input
-            className="form-control"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-          />
-        </div>
+        <label className="mt-3">Phone</label>
+        <input className="form-control"
+          name="phone"
+          value={profile.phone}
+          onChange={handleChange}
+        />
 
-        <button className="btn btn-primary mt-3" onClick={handleProfileSave}>
+        <label className="mt-3">Gender</label>
+        <select
+          className="form-select"
+          name="gender"
+          value={profile.gender}
+          onChange={handleChange}
+        >
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+
+        <label className="mt-3">Date of Birth</label>
+        <input
+          type="date"
+          className="form-control"
+          name="dob"
+          value={profile.dob}
+          onChange={handleChange}
+        />
+
+        <label className="mt-3">Address</label>
+        <textarea
+          className="form-control"
+          rows={2}
+          name="address"
+          value={profile.address}
+          onChange={handleChange}
+        />
+
+        <button className="btn btn-primary w-100 mt-4" onClick={saveProfile}>
           Save Changes
         </button>
       </div>
 
-      {/* 🔐 Change Password Section */}
       <div className="card shadow-sm p-4">
-        <h5>Change Password</h5>
+        <h4>Change Password</h4>
 
-        <div className="mt-3">
-          <label className="form-label">Old Password</label>
-          <input
-            type="password"
-            className="form-control"
-            value={oldPass}
-            onChange={(e) => setOldPass(e.target.value)}
-          />
-        </div>
+        <label className="mt-3">Old Password</label>
+        <input
+          type="password"
+          className="form-control"
+          name="oldPassword"
+          onChange={handlePasswordChange}
+        />
 
-        <div className="mt-3">
-          <label className="form-label">New Password</label>
-          <input
-            type="password"
-            className="form-control"
-            value={newPass}
-            onChange={(e) => setNewPass(e.target.value)}
-          />
-        </div>
+        <label className="mt-3">New Password</label>
+        <input
+          type="password"
+          className="form-control"
+          name="newPassword"
+          onChange={handlePasswordChange}
+        />
 
-        <div className="mt-3">
-          <label className="form-label">Confirm New Password</label>
-          <input
-            type="password"
-            className="form-control"
-            value={confirmPass}
-            onChange={(e) => setConfirmPass(e.target.value)}
-          />
-        </div>
+        <label className="mt-3">Confirm Password</label>
+        <input
+          type="password"
+          className="form-control"
+          name="confirmPassword"
+          onChange={handlePasswordChange}
+        />
 
-        <button className="btn btn-success mt-3" onClick={handlePasswordChange}>
+        <button className="btn btn-dark w-100 mt-4" onClick={changePassword}>
           Update Password
         </button>
       </div>
