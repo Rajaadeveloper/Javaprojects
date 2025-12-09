@@ -1,4 +1,6 @@
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { Navigate } from "react-router-dom";
+
 import Login from "./auth/Login";
 import Register from "./auth/Register";
 import PatientDashboard from "./pages/patient/PatientDashboard";
@@ -22,6 +24,7 @@ import MedicalHistory from "./pages/patient/MedicalHistory";
 import PatientProfile from "./pages/patient/PatientProfile";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import OtpVerify from "./auth/OtpVerify";
 import "./App.css";
 function AppLayout() {
   const location = useLocation();
@@ -76,7 +79,9 @@ function AppLayout() {
     </PatientLayout>
   }
 />
-
+<Route path="/" element={<Navigate to="/register" />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/verify-otp" element={<OtpVerify />} />
 <Route
   path="/patient/profile"
   element={
