@@ -1,14 +1,19 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import API from "../api/axios";
 
 const Register = () => {
+  const navigate = useNavigate();
+
   const [role, setRole] = useState("PATIENT");
-  const [name, setName] = useState("");
+  const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (password !== confirmPassword) {
@@ -16,21 +21,35 @@ const Register = () => {
       return;
     }
 
-    console.log("Register Request:", {
-      role,
-      name,
-      email,
-      phone,
-      password,
-    });
+    setLoading(true);
+
+    try {
+      const response = await API.post("/auth/send-otp", { email });
+      console.log("OTP Send Response:", response.data);
+
+      if (response.data.success) {
+        alert("OTP sent to your Email! Please verify.");
+        navigate("/verify-otp", {
+          state: { fullName, email, phone ,password, role },
+        });
+      } else {
+        alert(response.data.message || "Failed to send OTP");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("Backend Error: Unable to send OTP!");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <div className="container-fluid p-0" style={{ height: "100vh" }}>
       <div className="row g-0 h-100">
-        {/* LEFT CONTENT (same UI as login page) */}
+
+        {/* Background Image Section */}
         <div
-          className="col-md-6 d-flex flex-column justify-content-center align-items-start px-5 text-white"
+          className="col-md-6 d-flex align-items-center px-5 text-white"
           style={{
             backgroundImage:
               "url('https://img.freepik.com/free-photo/doctor-nurse-discussing-medical-chart_23-2149093470.jpg')",
@@ -46,27 +65,22 @@ const Register = () => {
               backgroundColor: "rgba(0, 0, 0, 0.55)",
             }}
           />
-
           <div style={{ position: "relative", zIndex: 2 }}>
             <h1 className="fw-bold mb-3" style={{ fontSize: "3rem" }}>
               RevHealth
             </h1>
             <p style={{ fontSize: "1.2rem", maxWidth: "450px" }}>
-              Join the platform and connect with doctors instantly.
-              <br /> Manage appointments, reports & access care anytime.
+              Join RevHealth and start accessing healthcare instantly.
             </p>
           </div>
         </div>
 
-        {/* RIGHT: REGISTER CARD */}
+        {/* Form Section */}
         <div className="col-md-6 d-flex justify-content-center align-items-center">
-          <div
-            className="card shadow p-4"
-            style={{ width: "400px", borderRadius: "12px" }}
-          >
-            <h3 className="text-center mb-4">Register</h3>
+          <div className="card shadow p-4" style={{ width: "420px", borderRadius: "12px" }}>
+            <h3 className="text-center mb-4">Create Account</h3>
 
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSendOtp}>
               <div className="mb-3">
                 <label className="form-label">Select Role</label>
                 <select
@@ -86,8 +100,8 @@ const Register = () => {
                   className="form-control"
                   placeholder="Enter full name"
                   required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
                 />
               </div>
 
@@ -108,13 +122,11 @@ const Register = () => {
                 <input
                   type="tel"
                   className="form-control"
-                  placeholder="Enter phone number"
+                  placeholder="10-digit phone number"
                   maxLength={10}
-                  required
                   value={phone}
-                  onChange={(e) =>
-                    setPhone(e.target.value.replace(/\D/g, ""))
-                  }
+                  onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
+                  required
                 />
               </div>
 
@@ -142,21 +154,23 @@ const Register = () => {
                 />
               </div>
 
-              <button className="btn btn-success w-100" type="submit">
-                Register
+              <button className="btn btn-success w-100" type="submit" disabled={loading}>
+                {loading ? "Sending OTP..." : "Send OTP & Continue"}
               </button>
             </form>
 
             <div className="text-center mt-3">
               <small>
                 Already have an account?{" "}
-                <a href="/login" className="text-primary fw-semibold">
+                <a href="/login" className="fw-semibold">
                   Login Here
                 </a>
               </small>
             </div>
+
           </div>
         </div>
+
       </div>
     </div>
   );
