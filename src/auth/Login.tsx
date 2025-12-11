@@ -2,6 +2,9 @@ import { useState } from "react";
 import API from "../api/axios";
 import { useNavigate } from "react-router-dom";
 
+const DOCTOR_IMAGE_URL =
+  "https://png.pngtree.com/thumb_back/fh260/background/20251117/pngtree-confident-male-doctor-with-stethoscope-standing-in-hospital-corridor-image_20312329.webp";
+
 const Login = () => {
   const navigate = useNavigate();
 
@@ -11,7 +14,6 @@ const Login = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
     try {
       const response = await API.post("/auth/login", {
         phone,
@@ -36,58 +38,38 @@ const Login = () => {
         alert(data.message || "Invalid credentials");
       }
     } catch (error: any) {
+      alert("Login failed! Please try again later!");
       console.error("Login Error:", error);
-      alert("Login failed! Server not responding!");
     }
   };
 
   return (
-    <div className="container-fluid p-0" style={{ height: "100vh" }}>
-      <div className="row g-0 h-100">
-        <div
-          className="col-md-6 d-flex flex-column justify-content-center align-items-start px-5 text-white"
-          style={{
-            backgroundImage:
-              "url('https://img.freepik.com/free-photo/doctor-nurse-discussing-medical-chart_23-2149093470.jpg')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            position: "relative",
-          }}
-        >
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              backgroundColor: "rgba(0, 0, 0, 0.55)",
-            }}
-          />
-          <div style={{ position: "relative", zIndex: 2 }}>
-            <h1 className="fw-bold mb-3" style={{ fontSize: "3rem" }}>
-              RevHealth
-            </h1>
-            <p style={{ fontSize: "1.2rem", maxWidth: "450px" }}>
-              Your trusted telemedicine platform. <br />
-              Connect with doctors anytime, anywhere. <br />
-              Book appointments, manage reports & chat instantly.
-            </p>
-          </div>
+    <div className="container-fluid p-0 vh-100">
+      <nav className="navbar navbar-dark bg-dark" style={{ height: "60px" }}>
+        <div className="container-fluid">
+          <span className="navbar-brand mb-0 h1 ms-4 fw-bold">RevHealth</span>
         </div>
+      </nav>
 
-        <div className="col-md-6 d-flex justify-content-center align-items-center">
-          <div
-            className="card shadow p-4"
-            style={{
-              width: "380px",
-              borderRadius: "12px",
-            }}
-          >
-            <h3 className="text-center mb-4">Login</h3>
+      <div
+        className="d-flex justify-content-center align-items-center bg-light"
+        style={{ height: "calc(100vh - 60px)" }}
+      >
+        <div
+          className="card shadow-lg rounded-3 p-0 d-flex flex-row overflow-hidden"
+          style={{ width: "900px", height: "550px" }}
+        >
+          <div className="col-6 p-5 d-flex flex-column justify-content-center bg-white">
+
+            <h3 className="fw-bold fs-3 mb-2">Welcome Back</h3>
+            <p className="text-secondary mb-4">
+              Please enter your details to login
+            </p>
 
             <form onSubmit={handleSubmit}>
               <div className="mb-3">
-                <label className="form-label">Select Role</label>
                 <select
-                  className="form-select"
+                  className="form-select form-control-lg"
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
                 >
@@ -97,11 +79,10 @@ const Login = () => {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Mobile Number</label>
                 <input
                   type="tel"
-                  className="form-control"
-                  placeholder="Enter mobile number"
+                  className="form-control form-control-lg"
+                  placeholder="Mobile Number"
                   required
                   maxLength={10}
                   value={phone}
@@ -112,40 +93,36 @@ const Login = () => {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Password</label>
                 <input
                   type="password"
-                  className="form-control"
-                  placeholder="Enter password"
+                  className="form-control form-control-lg"
+                  placeholder="Password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
-                <p className="mt-2">
-                  <a
-                    href="/forgot-password"
-                    className="text-primary"
-                    style={{ fontSize: "14px" }}
-                  >
-                    Forgot Password?
-                  </a>
-                </p>
               </div>
 
-              <button className="btn btn-success w-100" type="submit">
-                Login
+              <button className="btn btn-primary w-100 btn-lg fw-semibold">
+                Sign In
               </button>
             </form>
 
-            <div className="text-center mt-3">
-              <small>
-                Don't have an account?{" "}
-                <a href="/register" className="text-primary fw-semibold">
-                  Register Here
-                </a>
-              </small>
+            <div className="text-center mt-3 small">
+              Don’t have an account?{" "}
+              <a href="/register" className="fw-bold text-primary">
+                Sign up
+              </a>
             </div>
           </div>
+          <div
+            className="col-6 d-none d-md-block"
+            style={{
+              backgroundImage: `url('${DOCTOR_IMAGE_URL}')`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          ></div>
         </div>
       </div>
     </div>

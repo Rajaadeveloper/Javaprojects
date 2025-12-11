@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "../api/axios";
+const MEDICAL_IMAGE_URL =
+  "https://img.freepik.com/free-vector/telemedicine-medical-healthcare-services-online-flat-illustration_108611-1976.jpg?w=996";
 
 const Register = () => {
   const navigate = useNavigate();
@@ -30,7 +32,7 @@ const Register = () => {
       if (response.data.success) {
         alert("OTP sent to your Email! Please verify.");
         navigate("/verify-otp", {
-          state: { fullName, email, phone ,password, role },
+          state: { fullName, email, phone, password, role },
         });
       } else {
         alert(response.data.message || "Failed to send OTP");
@@ -44,85 +46,100 @@ const Register = () => {
   };
 
   return (
-    <div className="container-fluid p-0" style={{ height: "100vh" }}>
-      <div className="row g-0 h-100">
+    <div className="container-fluid p-0 vh-100">
+      <nav className="navbar navbar-dark bg-dark" style={{ height: "60px" }}>
+        <div className="container-fluid">
+          <span className="navbar-brand mb-0 h1 ms-4 fw-bold">
+            RevHealth
+          </span>
+        </div>
+      </nav>
 
-        {/* Background Image Section */}
+     
+      <div
+        className="d-flex justify-content-center align-items-center bg-light"
+        style={{ height: "calc(100vh - 60px)" }} 
+      >
         <div
-          className="col-md-6 d-flex align-items-center px-5 text-white"
-          style={{
-            backgroundImage:
-              "url('https://img.freepik.com/free-photo/doctor-nurse-discussing-medical-chart_23-2149093470.jpg')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            position: "relative",
-          }}
+          className="card shadow-lg rounded-3 p-0 d-flex flex-row overflow-hidden" 
+          style={{ width: "1000px", height: "650px" }}
         >
           <div
+            className="col-6 h-100" 
             style={{
-              position: "absolute",
-              inset: 0,
-              backgroundColor: "rgba(0, 0, 0, 0.55)",
+              backgroundImage: `url('${MEDICAL_IMAGE_URL}')`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              borderTopLeftRadius: "0.3rem", 
+              borderBottomLeftRadius: "0.3rem", 
             }}
-          />
-          <div style={{ position: "relative", zIndex: 2 }}>
-            <h1 className="fw-bold mb-3" style={{ fontSize: "3rem" }}>
-              RevHealth
-            </h1>
-            <p style={{ fontSize: "1.2rem", maxWidth: "450px" }}>
-              Join RevHealth and start accessing healthcare instantly.
-            </p>
+          >
+            <div
+              className="p-5 text-white h-100 d-flex flex-column justify-content-end"
+              style={{
+                backgroundColor: "rgba(0, 0, 0, 0.45)",
+              }}
+            >
+              <h1 className="fw-bold mb-3" style={{ fontSize: "2.5rem" }}>
+                RevHealth
+              </h1>
+              <p style={{ fontSize: "1.2rem", maxWidth: "450px" }}>
+                Join RevHealth today and gain instant access to seamless digital healthcare services.
+              </p>
+            </div>
           </div>
-        </div>
-
-        {/* Form Section */}
-        <div className="col-md-6 d-flex justify-content-center align-items-center">
-          <div className="card shadow p-4" style={{ width: "420px", borderRadius: "12px" }}>
-            <h3 className="text-center mb-4">Create Account</h3>
+          <div className="col-6 p-5 d-flex flex-column justify-content-center bg-white overflow-auto">
+            <h3 className="fw-normal fs-3 text-center mb-4">Create Account</h3>
 
             <form onSubmit={handleSendOtp}>
+              
+             
               <div className="mb-3">
-                <label className="form-label">Select Role</label>
-                <select
-                  className="form-select"
-                  value={role}
-                  onChange={(e) => setRole(e.target.value)}
-                >
-                  <option value="PATIENT">Patient</option>
-                  <option value="DOCTOR">Doctor</option>
-                </select>
+                <div className="input-group">
+                  <span className="input-group-text bg-white border-end-0 text-muted rounded-start">
+                    Select Role
+                  </span>
+                  <select
+                    className="form-select border-start-0 rounded-end"
+                    value={role}
+                    onChange={(e) => setRole(e.target.value)}
+                  >
+                    <option value="PATIENT">Patient</option>
+                    <option value="DOCTOR">Doctor</option>
+                  </select>
+                </div>
               </div>
 
+          
               <div className="mb-3">
-                <label className="form-label">Full Name</label>
                 <input
                   type="text"
-                  className="form-control"
-                  placeholder="Enter full name"
+                  className="form-control rounded" 
+                  placeholder="Full Name"
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                 />
               </div>
 
+              
               <div className="mb-3">
-                <label className="form-label">Email</label>
                 <input
                   type="email"
-                  className="form-control"
-                  placeholder="Enter email"
+                  className="form-control rounded" 
+                  placeholder="Email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
 
+              
               <div className="mb-3">
-                <label className="form-label">Phone Number</label>
                 <input
                   type="tel"
-                  className="form-control"
-                  placeholder="10-digit phone number"
+                  className="form-control rounded"
+                  placeholder="10-digit Phone Number"
                   maxLength={10}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
@@ -130,47 +147,55 @@ const Register = () => {
                 />
               </div>
 
+              
               <div className="mb-3">
-                <label className="form-label">Password</label>
                 <input
                   type="password"
-                  className="form-control"
-                  placeholder="Create password"
+                  className="form-control rounded"
+                  placeholder="Create Password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
               </div>
-
-              <div className="mb-3">
-                <label className="form-label">Confirm Password</label>
+              <div className="mb-4">
                 <input
                   type="password"
-                  className="form-control"
-                  placeholder="Re-enter password"
+                  className="form-control rounded" 
+                  placeholder="Confirm Password"
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                 />
               </div>
-
-              <button className="btn btn-success w-100" type="submit" disabled={loading}>
-                {loading ? "Sending OTP..." : "Send OTP & Continue"}
+              <button
+                className="btn btn-primary w-100 fw-semibold btn-lg rounded"
+                type="submit"
+                disabled={loading}
+              >
+                {loading ? (
+                  <>
+                    <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                    Sending OTP...
+                  </>
+                ) : (
+                  "Send OTP & Continue"
+                )}
               </button>
             </form>
 
+          
             <div className="text-center mt-3">
-              <small>
+              <small className="text-secondary">
                 Already have an account?{" "}
-                <a href="/login" className="fw-semibold">
+                <a href="/login" className="fw-semibold text-primary">
                   Login Here
                 </a>
               </small>
             </div>
-
           </div>
-        </div>
 
+        </div>
       </div>
     </div>
   );
