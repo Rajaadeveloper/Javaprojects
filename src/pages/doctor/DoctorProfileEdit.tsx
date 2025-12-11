@@ -1,113 +1,141 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import API from "../../api/axios";
 
 export default function DoctorProfileEdit() {
-  // Doctor details
-  const [name, setName] = useState("Dr. Username");
-  const [email, setEmail] = useState("doctor@example.com");
-  const [phone, setPhone] = useState("9876543210");
-  const [specialization, setSpecialization] = useState("General Physician");
-  const [experience, setExperience] = useState(5);
-  const [fee, setFee] = useState(500);
-  const [about, setAbout] = useState("Experienced doctor with 5+ years.");
+  const userId = localStorage.getItem("userId");
 
-  // Password change
+  const [profile, setProfile] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    specialization: "",
+    experience: "",
+    fee: "",
+    about: "",
+  });
+
   const [oldPassword, setOldPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-
-  const handleSaveProfile = () => {
-    alert("Profile updated successfully!");
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const res = await API.get(`/doctor/${userId}`);
+        setProfile(res.data);
+      } catch (err) {
+        console.error(err);
+        alert("Failed to load doctor profile");
+      }
+    };
+    loadData();
+  }, [userId])
+  const handleSaveProfile = async () => {
+    try {
+      await API.put(`/doctor/${userId}`, profile);
+      alert("Profile updated successfully!");
+    } catch (err) {
+      console.error(err);
+      alert("Failed to update profile!");
+    }
   };
 
-  const handleChangePassword = () => {
-    if (!oldPassword || !newPassword || !confirmPassword) {
-      alert("Please fill all password fields");
-      return;
-    }
-    if (newPassword !== confirmPassword) {
-      alert("New passwords do not match");
-      return;
-    }
+  const handleChangePassword = async () => {
+  if (!oldPassword || !newPassword || !confirmPassword) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    alert("New passwords do not match!");
+    return;
+  }
+
+  try {
+    await API.put(`/password/update/${userId}`, {
+      oldPassword: oldPassword,
+      newPassword: newPassword
+    });
+
     alert("Password updated successfully!");
-  };
+  } catch (error) {
+    console.error(error);
+    alert("Failed to update password");
+  }
+};
+
 
   return (
     <div className="container mt-4">
       <h3>Edit Profile</h3>
 
-      {/* PROFILE CARD */}
       <div className="card shadow-sm p-4 mt-3">
-
-        {/* Full Name */}
         <div className="mb-3">
           <label className="form-label">Full Name</label>
           <input
             className="form-control"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            value={profile.fullName}
+            onChange={(e) => setProfile({ ...profile, fullName: e.target.value })}
           />
         </div>
 
-        {/* Email */}
         <div className="mb-3">
           <label className="form-label">Email</label>
           <input
             className="form-control"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            value={profile.email}
+            onChange={(e) => setProfile({ ...profile, email: e.target.value })}
           />
         </div>
 
-        {/* Phone */}
         <div className="mb-3">
           <label className="form-label">Phone Number</label>
           <input
             className="form-control"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            value={profile.phone}
+            onChange={(e) => setProfile({ ...profile, phone: e.target.value })}
           />
         </div>
 
-        {/* Specialization */}
         <div className="mb-3">
           <label className="form-label">Specialization</label>
           <input
             className="form-control"
-            value={specialization}
-            onChange={(e) => setSpecialization(e.target.value)}
+            value={profile.specialization}
+            onChange={(e) =>
+              setProfile({ ...profile, specialization: e.target.value })
+            }
           />
         </div>
 
-        {/* Experience */}
         <div className="mb-3">
           <label className="form-label">Experience (Years)</label>
           <input
             type="number"
             className="form-control"
-            value={experience}
-            onChange={(e) => setExperience(Number(e.target.value))}
+            value={profile.experience}
+            onChange={(e) =>
+              setProfile({ ...profile, experience: e.target.value })
+            }
           />
         </div>
 
-        {/* Fee */}
         <div className="mb-3">
           <label className="form-label">Consultation Fee (₹)</label>
           <input
             type="number"
             className="form-control"
-            value={fee}
-            onChange={(e) => setFee(Number(e.target.value))}
+            value={profile.fee}
+            onChange={(e) => setProfile({ ...profile, fee: e.target.value })}
           />
         </div>
 
-        {/* About */}
         <div className="mb-3">
           <label className="form-label">About</label>
           <textarea
             className="form-control"
             rows={3}
-            value={about}
-            onChange={(e) => setAbout(e.target.value)}
+            value={profile.about}
+            onChange={(e) => setProfile({ ...profile, about: e.target.value })}
           />
         </div>
 
@@ -116,7 +144,6 @@ export default function DoctorProfileEdit() {
         </button>
       </div>
 
-      {/* PASSWORD CHANGE CARD */}
       <div className="card shadow-sm p-4 mt-4 mb-5">
         <h5>Change Password</h5>
 
